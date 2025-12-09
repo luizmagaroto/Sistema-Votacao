@@ -1,23 +1,27 @@
-export class Votacao {
-    constructor() {
-        this.candidatos = [];
-        this.eleitoresVotaram = new Set();
-    }
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Votacao = void 0;
+const CandidatoDuplicadoError_1 = require("./errors/CandidatoDuplicadoError");
+const EleitorJaVotouError_1 = require("./errors/EleitorJaVotouError");
+const CandidatoNaoEncontradoError_1 = require("./errors/CandidatoNaoEncontradoError");
+class Votacao {
+    candidatos = [];
+    eleitoresVotaram = new Set();
     cadastrarCandidato(candidato) {
         const existe = this.candidatos.some(c => c.getNome() === candidato.getNome() &&
             c.getCargo().toLowerCase() === candidato.getCargo().toLowerCase());
         if (existe)
-            throw new Error("Candidato já cadastrado para este cargo.");
+            throw new CandidatoDuplicadoError_1.CandidatoDuplicadoError(candidato.getNome(), candidato.getCargo());
         this.candidatos.push(candidato);
     }
     registrarVoto(eleitor, idCandidato) {
         const matricula = eleitor.getMatricula();
         if (this.eleitoresVotaram.has(matricula)) {
-            throw new Error("Este eleitor já votou.");
+            throw new EleitorJaVotouError_1.EleitorJaVotouError(matricula);
         }
         const candidato = this.candidatos.find(c => c.getId() === idCandidato);
         if (!candidato)
-            throw new Error("Candidato não encontrado.");
+            throw new CandidatoNaoEncontradoError_1.CandidatoNaoEncontradoError(idCandidato);
         candidato.adicionarVoto();
         this.eleitoresVotaram.add(matricula);
     }
@@ -38,3 +42,4 @@ export class Votacao {
         }
     }
 }
+exports.Votacao = Votacao;

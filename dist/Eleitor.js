@@ -1,4 +1,9 @@
-export class Eleitor {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Eleitor = void 0;
+class Eleitor {
+    nome;
+    matricula;
     constructor(nome, matricula) {
         this.nome = nome;
         this.matricula = matricula;
@@ -7,3 +12,4 @@ export class Eleitor {
         return this.matricula;
     }
 }
+exports.Eleitor = Eleitor;

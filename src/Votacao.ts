@@ -1,5 +1,8 @@
 import { Candidato } from "./Candidato";
 import { Eleitor } from "./Eleitor";
+import { CandidatoDuplicadoError } from "./errors/CandidatoDuplicadoError";
+import { EleitorJaVotouError } from "./errors/EleitorJaVotouError";
+import { CandidatoNaoEncontradoError } from "./errors/CandidatoNaoEncontradoError";
 
 export class Votacao {
   private candidatos: Candidato[] = [];
@@ -11,7 +14,7 @@ export class Votacao {
       c.getCargo().toLowerCase() === candidato.getCargo().toLowerCase()
     );
 
-    if (existe) throw new Error("Candidato já cadastrado para este cargo.");
+    if (existe) throw new CandidatoDuplicadoError(candidato.getNome(), candidato.getCargo());
     this.candidatos.push(candidato);
   }
 
@@ -19,11 +22,11 @@ export class Votacao {
     const matricula = eleitor.getMatricula();
 
     if (this.eleitoresVotaram.has(matricula)) {
-      throw new Error("Este eleitor já votou.");
+      throw new EleitorJaVotouError(matricula);
     }
 
     const candidato = this.candidatos.find(c => c.getId() === idCandidato);
-    if (!candidato) throw new Error("Candidato não encontrado.");
+    if (!candidato) throw new CandidatoNaoEncontradoError(idCandidato);
 
     candidato.adicionarVoto();
     this.eleitoresVotaram.add(matricula);

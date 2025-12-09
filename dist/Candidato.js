@@ -1,10 +1,18 @@
-export class Candidato {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Candidato = void 0;
+class Candidato {
+    nome;
+    turma;
+    cargo;
+    id;
+    static proximoId = 1;
+    votos = 0;
     constructor(nome, turma, cargo, id = Candidato.proximoId++) {
         this.nome = nome;
         this.turma = turma;
         this.cargo = cargo;
         this.id = id;
-        this.votos = 0;
     }
     getId() {
         return this.id;
@@ -25,4 +33,4 @@ export class Candidato {
         this.votos++;
     }
 }
-Candidato.proximoId = 1;
+exports.Candidato = Candidato;
